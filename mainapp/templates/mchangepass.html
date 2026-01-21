@@ -1,0 +1,30 @@
+{% extends 'merchantbase.html' %}
+
+{% block merchantcontent %}
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Change Password</h2>
+
+<form method="POST" style="max-width: 500px; background: #e8f5e9; padding: 20px; border-radius: 10px;">
+    {% csrf_token %}
+    <div style="margin-bottom: 15px;">
+        <label>Old Password:</label>
+        <input type="password" name="old_password" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;">
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label>New Password:</label>
+        <input type="password" name="new_password" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;">
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label>Confirm New Password:</label>
+        <input type="password" name="confirm_password" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;">
+    </div>
+    <button type="submit" style="background-color: #4CAF50; padding: 10px 20px; border: none; color: white; font-size: 16px; border-radius: 8px;">Change Password</button>
+</form>
+
+{% if messages %}
+    <div style="margin-top: 15px;">
+        {% for message in messages %}
+            <div style="color: {% if 'success' in message.tags %}green{% else %}red{% endif %};">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

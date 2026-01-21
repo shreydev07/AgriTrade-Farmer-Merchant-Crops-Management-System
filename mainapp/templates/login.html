@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(to right, #4CAF50, #2E7D32);">
+
+    <div style="background: white; padding: 30px 25px; border-radius: 15px; box-shadow: 0px 0px 20px rgba(0,0,0,0.2); width: 400px;">
+        
+        <h3 style="text-align: center; margin-bottom: 25px; color: #2E7D32;">AgriTrade Hub Login</h3>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 15px;">
+                <label for="user_type" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">User Type</label>
+                <select id="user_type" name="user_type" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    <option value="">Select User Type</option>
+                    <option value="admin">Admin</option>
+                    <option value="farmer">Farmer</option>
+                    <option value="merchant">Merchant</option>
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="username" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">Username (Email for Farmer/Merchant)</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="password" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">Password  </label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button type="submit" style="width: 100%; padding: 12px; background-color: #4CAF50; border: none; color: white; font-size: 18px; border-radius: 8px; cursor: pointer;">Login</button>
+            </div>
+        </form>
+
+        {% if messages %}
+            <div style="margin-top: 15px;">
+                {% for message in messages %}
+                    <div style="padding: 10px; border-radius: 5px; font-size: 14px; 
+                        background-color: {% if 'success' in message.tags %}#d4edda{% else %}#f8d7da{% endif %};
+                        color: {% if 'success' in message.tags %}#155724{% else %}#721c24{% endif %}; 
+                        margin-top: 10px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'farmerbase.html' %}
+{% block farmercontent %}
+
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Add Stock - {{ product.name }}</h2>
+
+<form method="POST" style="max-width: 500px; background: #e8f5e9; padding: 20px; border-radius: 10px;">
+    {% csrf_token %}
+    <div style="margin-bottom: 10px;">
+        <label>Additional Stock (Kg):</label>
+        <input type="number" name="additional_stock" required style="width: 100%; padding: 8px;">
+    </div>
+    <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 8px;">Add</button>
+</form>
+
+{% endblock %}

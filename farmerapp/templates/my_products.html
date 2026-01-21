@@ -1,0 +1,35 @@
+{% extends 'farmerbase.html' %}
+{% block farmercontent %}
+
+<h2 style="color: #2E7D32; margin-bottom: 20px;">My Products</h2>
+
+<a href="{% url 'farmerapp:add_product' %}" style="padding: 10px 20px; background-color: #4CAF50; color: white; border-radius: 8px; text-decoration: none;">Add New Product</a>
+
+<table style="width: 100%; margin-top: 20px; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #4CAF50; color: white;">
+            <th style="padding: 10px;">Product</th>
+            <th style="padding: 10px;">Price/Kg</th>
+            <th style="padding: 10px;">Quantity (Kg)</th>
+            <th style="padding: 10px;">Status</th>
+            <th style="padding: 10px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td style="padding: 10px;">{{ product.name }}</td>
+            <td style="padding: 10px;">₹{{ product.price_per_kg }}</td>
+            <td style="padding: 10px;">{{ product.quantity_kg }}</td>
+            <td style="padding: 10px;">{% if product.is_listed %}Listed{% else %}Unlisted{% endif %}</td>
+            <td style="padding: 10px;">
+                <a class="btn btn-primary"  href="{% url 'farmerapp:list_unlist_product' product.id %}" style="margin-right: 5px;  text-decoration: none;">{% if product.is_listed %}Unlist{% else %}List{% endif %}</a> |
+                <a class="btn btn-success"  href="{% url 'farmerapp:add_stock' product.id %}" style="margin-right: 5px;    text-decoration: none;">Add Stock</a> |
+                <a class="btn btn-danger"  href="{% url 'farmerapp:delete_product' product.id %}" onclick="return confirm('Are you sure?')"   text-decoration: none;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>    
+</table>
+
+{% endblock %}

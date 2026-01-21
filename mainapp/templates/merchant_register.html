@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background-image: url({% static 'assets/img/Agriculture_bg.png' %}); background-size: cover; background-position: center;">
+
+    <div style="background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 15px; width: 500px; box-shadow: 0px 0px 20px rgba(0,0,0,0.3); margin: 20px;">
+        <h2 style="text-align: center; color: #2E7D32; margin-bottom: 20px; font-family: 'Arial', sans-serif; font-size: 24px; font-weight: bold;">Merchant Registration</h2>
+
+        <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm();">
+            {% csrf_token %}
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="name" id="name" placeholder="Full Name" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="email" name="email" id="email" placeholder="Email" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="contact_no" id="contact_no" placeholder="Contact Number" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="text" name="address" id="address" placeholder="Address" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="password" name="password" id="password" placeholder="Password" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="aadhar_no" id="aadhar_no" placeholder="Aadhar Number" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="text" name="pan_no" id="pan_no" placeholder="PAN Number" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label style="color: #2E7D32;">Upload Aadhar Copy:</label>
+                    <input type="file" name="aadhar_copy" id="aadhar_copy" required
+                        style="width: 100%; padding: 8px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="text" name="company_name" id="company_name" placeholder="Company Name" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="gst_no" id="gst_no" placeholder="GST Number" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <!-- Captcha -->
+                    <div style="display: flex; align-items: center; gap: 5px; margin: 10px 0;">
+                        <span id="captcha_question" style="font-size: 16px; font-weight: bold;"></span>
+                        <input type="text" id="captcha_answer" placeholder="Answer" required
+                            style="flex: 1; padding: 12px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    <p id="captcha_error" style="color: red; font-size: 14px; display: none;">Incorrect captcha answer.</p>
+                </div>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 14px; margin-top: 20px; background-color: #2E7D32; color: white; font-size: 18px; border: none; border-radius: 8px; cursor: pointer;">Register</button>
+        </form>
+
+        {% if messages %}
+            <div style="margin-top: 15px;">
+                {% for message in messages %}
+                    <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Captcha generation
+    let captchaSum = 0;
+    function generateCaptcha() {
+        const a = Math.floor(Math.random() * 10) + 1;
+        const b = Math.floor(Math.random() * 10) + 1;
+        captchaSum = a + b;
+        document.getElementById("captcha_question").textContent = `${a} + ${b} = ?`;
+    }
+    window.onload = generateCaptcha;
+
+    function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const contact = document.getElementById("contact_no").value;
+        const address = document.getElementById("address").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm_password").value;
+        const aadhar = document.getElementById("aadhar_no").value;
+        const pan = document.getElementById("pan_no").value;
+        const company = document.getElementById("company_name").value;
+        const gst = document.getElementById("gst_no").value;
+        const captcha = document.getElementById("captcha_answer").value;
+
+        // Name validation
+        if (!/^[A-Za-z\s]+$/.test(name)) {
+            alert("Name should contain only letters and spaces.");
+            return false;
+        }
+
+        // Email validation
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Enter a valid email address.");
+            return false;
+        }
+
+        // Contact number validation
+        if (!/^\d{10}$/.test(contact)) {
+            alert("Contact number must be exactly 10 digits.");
+            return false;
+        }
+
+        // Password validation
+        if (password.length < 8) {
+            alert("Password must be at least 8 characters long.");
+            return false;
+        }
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return false;
+        }
+
+        // Aadhar validation
+        if (!/^\d{12}$/.test(aadhar)) {
+            alert("Aadhar number must be exactly 12 digits.");
+            return false;
+        }
+
+        // PAN validation
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) {
+            alert("Enter a valid PAN number (e.g., ABCDE1234F).");
+            return false;
+        }
+
+        // Company name validation
+        if (company.trim() === "") {
+            alert("Company name is required.");
+            return false;
+        }
+
+        // GST validation
+        if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gst)) {
+            alert("Enter a valid GST number.");
+            return false;
+        }
+
+        // Captcha validation
+        if (parseInt(captcha) !== captchaSum) {
+            document.getElementById("captcha_error").style.display = "block";
+            generateCaptcha();
+            return false;
+        } else {
+            document.getElementById("captcha_error").style.display = "none";
+        }
+
+        return true;
+    }
+</script>
+{% endblock %}

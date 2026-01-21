@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; background: url('{% static "assets/img/BG.jpg" %}') no-repeat center center fixed; background-size: cover;">
+    <div style="background: rgba(255, 255, 255, 0.8); padding: 30px; border-radius: 15px; width: 500px; box-shadow: 0px 0px 15px rgba(0,0,0,0.2); margin-top: 20px; margin-bottom: 20px;">
+        <h2 style="text-align: center; color: #2E7D32; margin-bottom: 20px; font-family: 'Arial', sans-serif; font-size: 24px; font-weight: bold;">Farmer Registration</h2>
+
+        <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="name" id="name" placeholder="Full Name" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    <p id="name_error" style="color: red; font-size: 14px; display: none;">Only alphabets allowed.</p>
+                </div>
+                <div style="flex: 1;">
+                    <input type="email" name="email" id="email" placeholder="Email" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="contact_no" id="contact_no" placeholder="Contact Number" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    <p id="contact_error" style="color: red; font-size: 14px; display: none;">Enter a valid 10-digit number.</p>
+                </div>
+                <div style="flex: 1;">
+                    <input type="text" name="address" placeholder="Address" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="password" id="password" name="password" placeholder="Password" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="password" id="confirm_password" placeholder="Confirm Password" required
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+            <p id="password_error" style="color: red; font-size: 14px; display: none;">Passwords do not match or are too short.</p>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="text" name="aadhar_no" id="aadhar_no" placeholder="Aadhar Number" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    <p id="aadhar_error" style="color: red; font-size: 14px; display: none;">Enter exactly 12 digits.</p>
+                </div>
+                <div style="flex: 1;">
+                    <label for="aadhar_copy" style="font-size: 16px; color: #2E7D32;">Aadhar Copy:</label>
+                    <input type="file" name="aadhar_copy" required 
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <input type="number" step="0.01" name="total_land" placeholder="Total Land in Acre" required min="0.01"
+                        style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                </div>
+                <div style="flex: 1;">
+                    <!-- Captcha -->
+                    <div style="display: flex; align-items: center; gap: 5px; margin: 10px 0;">
+                        <span id="captcha_question" style="font-size: 16px; font-weight: bold;"></span>
+                        <input type="text" id="captcha_answer" placeholder="Answer" required
+                            style="flex: 1; padding: 12px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px;">
+                    </div>
+                    <p id="captcha_error" style="color: red; font-size: 14px; display: none;">Incorrect captcha answer.</p>
+                </div>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 14px; margin-top: 20px; background-color: #2E7D32; color: white; font-size: 18px; border: none; border-radius: 8px; cursor: pointer;">Register</button>
+        </form>
+
+        {% if messages %}
+            <div style="margin-top: 15px;">
+                {% for message in messages %}
+                    <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 8px; font-size: 16px; font-family: 'Arial', sans-serif;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Captcha generation
+    let captchaSum = 0;
+    function generateCaptcha() {
+        const a = Math.floor(Math.random() * 10) + 1;
+        const b = Math.floor(Math.random() * 10) + 1;
+        captchaSum = a + b;
+        document.getElementById("captcha_question").textContent = `${a} + ${b} = ?`;
+    }
+    window.onload = generateCaptcha;
+
+    function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById("name").value;
+        const contact = document.getElementById("contact_no").value;
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm_password").value;
+        const aadhar = document.getElementById("aadhar_no").value;
+        const captcha = document.getElementById("captcha_answer").value;
+
+        // Name validation
+        if (!/^[A-Za-z\s]+$/.test(name)) {
+            document.getElementById("name_error").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("name_error").style.display = "none";
+        }
+
+        // Contact number validation
+        if (!/^\d{10}$/.test(contact)) {
+            document.getElementById("contact_error").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("contact_error").style.display = "none";
+        }
+
+        // Password validation
+        if (password.length < 8 || password !== confirm) {
+            document.getElementById("password_error").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("password_error").style.display = "none";
+        }
+
+        // Aadhar validation
+        if (!/^\d{12}$/.test(aadhar)) {
+            document.getElementById("aadhar_error").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("aadhar_error").style.display = "none";
+        }
+
+        // Captcha validation
+        if (parseInt(captcha) !== captchaSum) {
+            document.getElementById("captcha_error").style.display = "block";
+            valid = false;
+            generateCaptcha(); // regenerate captcha if wrong
+        } else {
+            document.getElementById("captcha_error").style.display = "none";
+        }
+
+        return valid;
+    }
+</script>
+{% endblock %}

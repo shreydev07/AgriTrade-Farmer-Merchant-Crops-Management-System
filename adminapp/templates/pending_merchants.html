@@ -1,0 +1,43 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Pending Merchant Requests</h2>
+
+{% if pending_merchants %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #4CAF50; color: white;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Request ID</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Name</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Email</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Contact</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Address</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for merchant in pending_merchants %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ merchant.id }}</td> <!-- Correct way -->
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ merchant.name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ merchant.email }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ merchant.contact_no }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ merchant.address }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">
+                        <a href="{% url 'adminapp:approve_merchant' merchant.id %}" 
+                           style="padding: 8px 12px; background-color: #4CAF50; color: white; border-radius: 5px; text-decoration: none;">
+                           Approve
+                        </a>
+                        <a href="{% url 'adminapp:delete_merchant_request' merchant.id %}" 
+                           style="padding: 8px 12px; background-color: red; color: white; border-radius: 5px; text-decoration: none; padding-left: 15px;">
+                            Reject
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No pending merchant requests.</p>
+{% endif %}
+{% endblock %}

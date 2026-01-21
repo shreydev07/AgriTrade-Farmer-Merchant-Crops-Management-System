@@ -1,0 +1,31 @@
+{% extends 'merchantbase.html' %}
+
+{% block merchantcontent %}
+<h2 style="color: #2E7D32; margin-bottom: 20px; text-align: center;">My Profile</h2>
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <div style="max-width: 600px; background-color: #e8f5e9; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); width: 100%;">
+        <p><strong>Name:</strong> {{ merchant.Name }}</p>
+        <p><strong>Email:</strong> {{ merchant.Email }}</p>
+        <p><strong>Contact No:</strong> {{ merchant.ContactNo }}</p>
+        <p><strong>Address:</strong> {{ merchant.Address }}</p>
+        <p><strong>Aadhar No:</strong> {{ merchant.AadharNo }}</p>
+        <p><strong>Pan No:</strong> {{ merchant.PanNo }}</p>
+        <p><strong>Aadhar Copy:</strong> 
+            {% if merchant.AadharCopy %}
+            <a href="{{ merchant.AadharCopy.url }}" target="_blank" style="color: #1b5e20;">View Aadhar</a>
+            {% else %}
+            <span style="color: #d32f2f;">No Aadhar Copy Uploaded</span>
+            {% endif %}
+        </p>
+        <p><strong>Company Name:</strong> {{ merchant.CompanyName }}</p>
+        <p><strong>GST No:</strong> {{ merchant.GstNo }}</p>
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="{% url 'merchantapp:merchant_edit_profile' %}" 
+               style="display: inline-block; padding: 10px 30px; background-color: #2E7D32; color: #fff; border: none; border-radius: 8px; font-size: 16px; text-decoration: none; transition: background 0.2s;">
+                Edit Profile
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

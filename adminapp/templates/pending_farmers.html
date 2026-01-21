@@ -1,0 +1,37 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Pending Farmer Requests</h2>
+
+{% if pending_farmers %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #4CAF50; color: white;">
+                <th style="padding: 10px;">Request ID</th>
+                <th style="padding: 10px;">Name</th>
+                <th style="padding: 10px;">Email</th>
+                <th style="padding: 10px;">Contact No</th>
+                <th style="padding: 10px;">Address</th>
+                <th style="padding: 10px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for farmer in pending_farmers %}
+            <tr>
+                <td style="padding: 10px;">{{ farmer.id }}</td>
+                <td style="padding: 10px;">{{ farmer.name }}</td>
+                <td style="padding: 10px;">{{ farmer.email }}</td>
+                <td style="padding: 10px;">{{ farmer.contact_no }}</td>
+                <td style="padding: 10px;">{{ farmer.address }}</td>
+                <td style="padding: 10px;">
+                    <a href="{% url 'adminapp:approve_farmer' farmer.id %}" style="background-color: #4CAF50; color: white; padding: 8px; border-radius: 5px; text-decoration: none;">Approve</a>
+                    <a href="{% url 'adminapp:delete_farmer_request' farmer.id %}" style="background-color: red; color: white; padding: 8px; border-radius: 5px; text-decoration: none; margin-left: 5px;" onclick="return confirm('Are you sure you want to delete this request?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No pending farmer requests.</p>
+{% endif %}
+{% endblock %}

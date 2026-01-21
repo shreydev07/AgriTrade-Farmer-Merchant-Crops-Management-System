@@ -1,0 +1,33 @@
+{% extends 'merchantbase.html' %}
+{% block merchantcontent %}
+
+<h2 style="color: #2E7D32; margin-bottom: 30px; text-align: center;">Available Crops from Farmers</h2>
+
+{% if products %}
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+    {% for product in products %}
+    <div style="background-color: #f1f8e9; border-radius: 10px; padding: 20px; width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 10px; color: #2E7D32;">{{ product.name }}</h3>
+        <p><strong>Farmer:</strong> {{ product.farmer.Name }}</p>
+        <p><strong>Price per Kg:</strong> ₹{{ product.price_per_kg }}</p>
+        <p><strong>Available:</strong> {{ product.quantity_kg }} Kg</p>
+
+        {% if product.quantity_kg > 0 %}
+        <form method="POST" action="{% url 'merchantapp:buy_product' product.id %}">
+            {% csrf_token %}
+            <input type="number" name="quantity" min="1" max="{{ product.quantity_kg }}" required 
+                   style="width: 80px; padding: 6px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            <br>
+            <button type="submit" style="background-color: #4CAF50; color: white; border: none; padding: 8px 16px; border-radius: 5px;">Buy Now</button>
+        </form>
+        {% else %}
+        <p style="color: red; font-weight: bold;">Out of Stock</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p style="text-align: center;">No products available at the moment.</p>
+{% endif %}
+
+{% endblock %}

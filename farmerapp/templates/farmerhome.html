@@ -1,0 +1,46 @@
+{% extends 'farmerbase.html' %}
+
+{% block farmercontent %}
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Welcome to AgriTrade Farmer Dashboard</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    <!-- View Profile -->
+    <a href="{% url 'farmerapp:farmer_profile' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #2E7D32;">View Profile</h4>
+            <p style="margin-top: 10px; color: #333;">Check and Update Profile Info</p>
+        </div>
+    </a>
+
+    <!-- Add Product -->
+    <a href="{% url 'farmerapp:add_product' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #c8e6c9; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #2E7D32;">Add Product</h4>
+            <p style="margin-top: 10px; color: #333;">Post New Crop for Sale</p>
+        </div>
+    </a>
+
+    <!-- My Products -->
+    <a href="{% url 'farmerapp:my_products' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #2E7D32;">My Products</h4>
+            <p style="margin-top: 10px; color: #333;">Manage Listed Crops and Stock</p>
+        </div>
+    </a>
+
+    <!-- My Orders -->
+    <a href="{% url 'farmerapp:view_order_requests' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #2E7D32;">Order Requests</h4>
+            <p style="margin-top: 10px; color: #333;">View and Approve Incoming Orders</p>
+        </div>
+    </a>
+
+    
+</div>
+{% endblock %}

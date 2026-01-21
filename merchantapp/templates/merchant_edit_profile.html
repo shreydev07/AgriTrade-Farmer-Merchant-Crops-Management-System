@@ -1,0 +1,40 @@
+{% extends 'merchantbase.html' %}
+
+{% block merchantcontent %}
+<div class="container mt-5">
+    <h2 class="mb-4">Edit Profile</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="border p-4 rounded shadow-sm bg-light">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name:</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ merchant.Name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Address:</label>
+            <input type="email" class="form-control disabled" id="email" name="email" value="{{ merchant.Email }}" required >
+        </div>
+
+        <div class="mb-3">
+            <label for="contact_no" class="form-label">Contact Number:</label>
+            <input type="text" class="form-control" id="contact_no" name="contact_no" value="{{ merchant.ContactNo }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="address" class="form-label">Address:</label>
+            <textarea class="form-control" id="address" name="address" rows="3" required>{{ merchant.Address }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+        <a href="{% url 'merchantapp:merchant_profile' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

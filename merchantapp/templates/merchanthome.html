@@ -1,0 +1,38 @@
+{% extends 'merchantbase.html' %}
+
+{% block merchantcontent %}
+<h2 style="color: #1565C0; margin-bottom: 20px;">Welcome to AgriTrade Merchant Dashboard</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    <!-- View Profile -->
+    <a href="{% url 'merchantapp:merchant_profile' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #e3f2fd; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #1565C0;">View Profile</h4>
+            <p style="margin-top: 10px; color: #333;">Check and Update Profile Info</p>
+        </div>
+    </a>
+
+    <!-- View Available Products -->
+    <a href="{% url 'merchantapp:available_products' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #bbdefb; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #1565C0;">Buy Crops</h4>
+            <p style="margin-top: 10px; color: #333;">Browse and Purchase Crops</p>
+        </div>
+    </a>
+
+    <!-- My Orders -->
+    <a href="{% url 'merchantapp:my_orders' %}" style="flex: 1; min-width: 250px; text-decoration: none;">
+        <div style="background-color: #e3f2fd; padding: 20px; border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); text-align: center;">
+            <h4 style="color: #1565C0;">My Orders</h4>
+            <p style="margin-top: 10px; color: #333;">Track Your Purchase Orders</p>
+        </div>
+    </a>
+
+    
+
+</div>
+{% endblock %}

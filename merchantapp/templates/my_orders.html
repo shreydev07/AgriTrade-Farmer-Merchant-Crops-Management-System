@@ -1,0 +1,35 @@
+{% extends 'merchantbase.html' %}
+{% block merchantcontent %}
+
+<h2 style="color: #2E7D32; margin-bottom: 20px;">My Orders</h2>
+
+{% if orders %}
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #4CAF50; color: white;">
+            <th style="padding: 10px;">Product</th>
+            <th style="padding: 10px;">Farmer</th>
+            <th style="padding: 10px;">Quantity</th>
+            <th style="padding: 10px;">Total Price</th>
+            <th style="padding: 10px;">Status</th>
+            <th style="padding: 10px;">Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td style="padding: 10px;">{{ order.product.name }}</td>
+            <td style="padding: 10px;">{{ order.farmer.Name }}</td>
+            <td style="padding: 10px;">{{ order.quantity_ordered }}</td>
+            <td style="padding: 10px;">₹{{ order.total_price }}</td>
+            <td style="padding: 10px;">{{ order.status }}</td>
+            <td style="padding: 10px;">{{ order.order_date|date:"d-m-Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No orders found.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'farmerbase.html' %}
+{% block farmercontent %}
+
+<h2 style="color: #2E7D32; margin-bottom: 20px;">Order Requests</h2>
+
+{% if orders %}
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #4CAF50; color: white;">
+            <th style="padding: 10px;">Product</th>
+            <th style="padding: 10px;">Merchant</th>
+            <th style="padding: 10px;">Quantity</th>
+            <th style="padding: 10px;">Total Price</th>
+            <th style="padding: 10px;">Status</th>
+            <th style="padding: 10px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td style="padding: 10px;">{{ order.product.name }}</td>
+            <td style="padding: 10px;">{{ order.merchant.Name }}</td>
+            <td style="padding: 10px;">{{ order.quantity_ordered }} Kg</td>
+            <td style="padding: 10px;">₹{{ order.total_price }}</td>
+            <td style="padding: 10px;">{{ order.status }}</td>
+            <td style="padding: 10px;">
+                {% if order.status == 'Pending' %}
+                    <a href="{% url 'farmerapp:approve_order' order.id %}" style="background-color: #4CAF50; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none;">Approve</a>
+                    <a href="{% url 'farmerapp:reject_order' order.id %}" style="background-color: #f44336; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; margin-left: 5px;">Reject</a>
+                {% else %}
+                    <span style="color: gray;">No Action</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No order requests available.</p>
+{% endif %}
+
+{% endblock %}
